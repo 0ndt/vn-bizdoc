@@ -66,7 +66,8 @@ The single HTML file IS the source of truth. Word/PDF are generated from it. Nev
 
 ## 9. Tone & register (leadership-ready Vietnamese)
 
-- Use formal administrative Vietnamese (văn phong hành chính): impersonal, declarative, decision-oriented. Address the reader as "Ban lãnh đạo"; open proposals with "Kính trình ... xem xét, phê duyệt" and close with "kính đề nghị".
+- Use formal administrative Vietnamese (văn phong hành chính): impersonal, declarative, decision-oriented.
+- By default leave out the salutation ("Kính gửi", "Kính trình"), the author line ("Người lập") and closing requests ("Kính đề nghị", "Kiến nghị: Ban lãnh đạo phê duyệt..."). Add them only when the document is a formal tờ trình or the user asks.
 - Preferred verbs: đề nghị, phê duyệt, bảo đảm, triển khai, thực hiện, ban hành. Avoid colloquialisms ("cần mua luôn", "khá là", "nhé") and machine-flavoured filler ("nhằm hướng tới việc", "một cách toàn diện", "đóng vai trò quan trọng trong việc").
 - No invented compounds, no word-by-word translation of English jargon. Keep the official term once with a Vietnamese gloss at first use - "gói phân phối đầy đủ (Full distribution)", "người đại diện tài khoản (Account Holder)" - then use the Vietnamese term. If no settled Vietnamese term exists, keep the English term in parentheses after a plain description.
 - Write bullets as full sentences; avoid templated "**Nhãn:** chi tiết" lists outside tables.

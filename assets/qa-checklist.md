@@ -19,6 +19,12 @@
   (fix: `$t=[IO.File]::ReadAllText($p); [IO.File]::WriteAllText($p,$t,(New-Object Text.UTF8Encoding($true)))`)
 - [ ] Links/table counts recorded (for export parity): `([regex]::Matches($c,'<a href=')).Count`, `([regex]::Matches($c,'<table')).Count`
 
+## Figures and layout
+- [ ] Every rendered figure opened and checked: no overlapping or clipped text, arrows do not cross titles
+- [ ] Figures agree with the text (names, counts, directions); no product names the document does not propose, unless asked
+- [ ] PDF page layout checked page by page: no stranded headings or nearly empty spill-over pages
+- [ ] Own estimates and assumptions labelled in the document and listed to the user
+
 ## Export (only when user asked)
 - [ ] Ran `scripts/export-docx.ps1` (or `export-pdf.ps1`); output path reported to user
 - [ ] Parity printed by script: html links == docx `<w:hyperlink`; html tables == docx `<w:tbl>`

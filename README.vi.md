@@ -23,6 +23,11 @@
 - **Mọi URL là liên kết `<a href>` bấm được** — giữ nguyên khi nhập vào Word.
 - Khung tài liệu có **lịch sử phiên bản + changelog**; đồng bộ nhiều file (bản đầy đủ và bản trình gọn độc lập); quy trình sửa theo từng vòng góp ý.
 
+### Báo cáo nhiều hình
+- Báo cáo ít chữ nhiều hình: bảng so sánh bằng ký hiệu, biểu đồ cột, cây quyết định, sơ đồ kiến trúc vẽ bằng code (`scripts/svgfig.py`).
+- `scripts/build-report.py` đánh số trích dẫn, nhúng hình, dựng phụ lục nguồn và kiểm tra quy tắc trình bày.
+- Mẫu chạy được (số liệu giả định) ở `examples/visual-report/`; hướng dẫn ở [`references/visual-reports.md`](references/visual-reports.md).
+
 ### Phase C — Xuất file (chỉ khi người dùng yêu cầu)
 - **DOCX** — ưu tiên Word automation (`SaveAs2`), kèm cơ chế dự phòng tự động đã kiểm chứng cho máy bị treo SaveAs: serialize `WordOpenXML` + **đóng gói Flat OPC** (tự sinh `[Content_Types].xml`).
 - **PDF** — in bằng Edge/Chrome headless (giữ nguyên thiết kế HTML và liên kết bấm được); dự phòng bằng Word `ExportAsFixedFormat`.
@@ -41,13 +46,22 @@ vn-bizdoc/
 ├── references/
 │   ├── research-sourcing.md        # Phase A: phương pháp thu thập, nguồn ưu tiên, mẫu trích dẫn
 │   ├── format-word-html.md         # Phase B: quy tắc CSS/trình bày, versioning, đồng bộ nhiều file
-│   └── word-automation-notes.md    # Phase C: lỗi Word COM, pipeline dự phòng, cách kiểm chứng
+│   ├── word-automation-notes.md    # Phase C: lỗi Word COM, pipeline dự phòng, cách kiểm chứng
+│   └── visual-reports.md           # báo cáo nhiều hình: bố cục, quy tắc vẽ hình
 ├── scripts/
 │   ├── export-docx.ps1             # điều phối: SaveAs → dự phòng → kiểm chứng
 │   ├── _worker-saveas.ps1          # worker nền (Word SaveAs có cơ chế phát hiện treo)
 │   ├── _worker-flat.ps1            # worker nền (WordOpenXML, không dùng lệnh Save)
 │   ├── pack-flat-opc.ps1           # Flat OPC XML → .docx hợp lệ
-│   └── export-pdf.ps1              # in headless → PDF
+│   ├── export-pdf.ps1              # in headless → PDF
+│   ├── export-pdf.sh               # in headless → PDF trên macOS/Linux
+│   ├── export-docx.sh              # DOCX trên macOS/Linux: Pandoc + file mẫu, lần đầu dùng Word
+│   ├── word-template.py            # .docx → file mẫu dùng lại cho Pandoc
+│   ├── pandoc-docx.lua             # ngắt trang và độ rộng bảng khi xuất theo mẫu
+│   ├── svgfig.py                   # vẽ sơ đồ SVG → PNG
+│   ├── build-report.py             # thân bài + nguồn + hình → HTML gốc, có kiểm tra
+│   └── pdf-sheet.swift             # ảnh ghép các trang PDF để soát bố cục (macOS)
+├── examples/visual-report/         # mẫu chạy được, số liệu giả định
 └── assets/
     ├── template.html               # khung HTML + CSS sẵn dùng
     └── qa-checklist.md             # checklist kiểm tra trước khi giao
@@ -99,8 +113,10 @@ DONE: docs\de-xuat.docx
 
 | Yêu cầu | Dùng cho |
 |---|---|
+| Python 3.8+ và Chrome/Chromium/Edge | vẽ hình, dựng báo cáo, xuất PDF trên macOS/Linux (`scripts/export-pdf.sh`) |
+| Pandoc; Microsoft Word trên macOS cho lần xuất đầu khi chưa có mẫu | Xuất DOCX trên macOS/Linux (`scripts/export-docx.sh`) |
 | Windows + Microsoft Word | Xuất DOCX (cả nhánh chính lẫn nhánh dự phòng) |
-| PowerShell 5.1 trở lên | toàn bộ scripts |
+| PowerShell 5.1 trở lên | các script `.ps1` |
 | Microsoft Edge hoặc Google Chrome | Xuất PDF (nhánh chính) — không có thì dùng Word |
 | [officecli](https://d.officecli.ai) (tùy chọn) | validate tự động file xuất theo chuẩn OpenXML |
 
