@@ -23,6 +23,11 @@ Built and battle-tested on real leadership-facing proposals (pricing research ac
 - **Every URL is a clickable `<a href>`** — survives Word import as real hyperlinks.
 - Document skeleton with **version history + changelog**; multi-file sync (full version vs standalone presentation version); editing-round protocol.
 
+### Visual reports
+- Figure-heavy reports: comparison matrix, bar charts, decision trees, architecture zones drawn in code (`scripts/svgfig.py`).
+- `scripts/build-report.py` numbers citations, embeds figures, builds the source appendix and checks the writing rules.
+- Sample with made-up data in `examples/visual-report/`; guide in [`references/visual-reports.md`](references/visual-reports.md).
+
 ### Phase C — Export (only when the user asks)
 - **DOCX** — Word automation preferred (`SaveAs2`), with an automatic, verified fallback for machines where Word's SaveAs deadlocks: `WordOpenXML` serialization + **Flat OPC pack** (synthesizes `[Content_Types].xml`).
 - **PDF** — headless Edge/Chrome print (keeps the HTML design and clickable links); Word `ExportAsFixedFormat` fallback.
@@ -41,13 +46,19 @@ vn-bizdoc/
 ├── references/
 │   ├── research-sourcing.md        # Phase A: sourcing method, source shortlist, citation patterns
 │   ├── format-word-html.md         # Phase B: CSS/typography rules, versioning, multi-file sync
-│   └── word-automation-notes.md    # Phase C: Word COM pitfalls, fallback pipeline, verification
+│   ├── word-automation-notes.md    # Phase C: Word COM pitfalls, fallback pipeline, verification
+│   └── visual-reports.md           # figure-heavy reports: page plan, figure rules
 ├── scripts/
 │   ├── export-docx.ps1             # orchestrator: SaveAs → fallback → verification
 │   ├── _worker-saveas.ps1          # background worker (timeout-detectable Word SaveAs)
 │   ├── _worker-flat.ps1            # background worker (WordOpenXML, no Save API)
 │   ├── pack-flat-opc.ps1           # Flat OPC XML → valid .docx
-│   └── export-pdf.ps1              # headless browser print → PDF
+│   ├── export-pdf.ps1              # headless browser print → PDF
+│   ├── export-pdf.sh               # headless browser print → PDF on macOS/Linux
+│   ├── svgfig.py                   # SVG diagrams → PNG
+│   ├── build-report.py             # body + sources + figures → master HTML, with checks
+│   └── pdf-sheet.swift             # PDF contact sheets for layout review (macOS)
+├── examples/visual-report/         # runnable sample, made-up data
 └── assets/
     ├── template.html               # ready-to-copy HTML skeleton + CSS
     └── qa-checklist.md             # pre-delivery QA checklist
@@ -99,8 +110,9 @@ DONE: docs\proposal.docx
 
 | Requirement | Needed for |
 |---|---|
+| Python 3.8+ and Chrome/Chromium/Edge | figures, report assembly, PDF on macOS/Linux (`scripts/export-pdf.sh`) |
 | Windows + Microsoft Word | DOCX export (both the primary and fallback paths) |
-| PowerShell 5.1+ | all scripts |
+| PowerShell 5.1+ | the `.ps1` scripts |
 | Microsoft Edge or Google Chrome | PDF export (primary path) — Word fallback otherwise |
 | [officecli](https://d.officecli.ai) (optional) | automatic OpenXML validation of exported files |
 
