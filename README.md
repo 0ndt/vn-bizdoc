@@ -55,6 +55,9 @@ vn-bizdoc/
 │   ├── pack-flat-opc.ps1           # Flat OPC XML → valid .docx
 │   ├── export-pdf.ps1              # headless browser print → PDF
 │   ├── export-pdf.sh               # headless browser print → PDF on macOS/Linux
+│   ├── export-docx.sh              # DOCX on macOS/Linux: Pandoc + template, Word the first time
+│   ├── word-template.py            # .docx → reusable Pandoc template
+│   ├── pandoc-docx.lua             # page breaks and table widths for that export
 │   ├── svgfig.py                   # SVG diagrams → PNG
 │   ├── build-report.py             # body + sources + figures → master HTML, with checks
 │   └── pdf-sheet.swift             # PDF contact sheets for layout review (macOS)
@@ -111,6 +114,7 @@ DONE: docs\proposal.docx
 | Requirement | Needed for |
 |---|---|
 | Python 3.8+ and Chrome/Chromium/Edge | figures, report assembly, PDF on macOS/Linux (`scripts/export-pdf.sh`) |
+| Pandoc; Microsoft Word on macOS for the first export without a template | DOCX on macOS/Linux (`scripts/export-docx.sh`) |
 | Windows + Microsoft Word | DOCX export (both the primary and fallback paths) |
 | PowerShell 5.1+ | the `.ps1` scripts |
 | Microsoft Edge or Google Chrome | PDF export (primary path) — Word fallback otherwise |

@@ -55,6 +55,9 @@ vn-bizdoc/
 │   ├── pack-flat-opc.ps1           # Flat OPC XML → .docx hợp lệ
 │   ├── export-pdf.ps1              # in headless → PDF
 │   ├── export-pdf.sh               # in headless → PDF trên macOS/Linux
+│   ├── export-docx.sh              # DOCX trên macOS/Linux: Pandoc + file mẫu, lần đầu dùng Word
+│   ├── word-template.py            # .docx → file mẫu dùng lại cho Pandoc
+│   ├── pandoc-docx.lua             # ngắt trang và độ rộng bảng khi xuất theo mẫu
 │   ├── svgfig.py                   # vẽ sơ đồ SVG → PNG
 │   ├── build-report.py             # thân bài + nguồn + hình → HTML gốc, có kiểm tra
 │   └── pdf-sheet.swift             # ảnh ghép các trang PDF để soát bố cục (macOS)
@@ -111,6 +114,7 @@ DONE: docs\de-xuat.docx
 | Yêu cầu | Dùng cho |
 |---|---|
 | Python 3.8+ và Chrome/Chromium/Edge | vẽ hình, dựng báo cáo, xuất PDF trên macOS/Linux (`scripts/export-pdf.sh`) |
+| Pandoc; Microsoft Word trên macOS cho lần xuất đầu khi chưa có mẫu | Xuất DOCX trên macOS/Linux (`scripts/export-docx.sh`) |
 | Windows + Microsoft Word | Xuất DOCX (cả nhánh chính lẫn nhánh dự phòng) |
 | PowerShell 5.1 trở lên | các script `.ps1` |
 | Microsoft Edge hoặc Google Chrome | Xuất PDF (nhánh chính) — không có thì dùng Word |

@@ -59,5 +59,5 @@ swift <skill>/scripts/pdf-sheet.swift Bao-cao-X.pdf check   # macOS; elsewhere: 
 Look at the contact sheets: headings stranded at the bottom of a page, tables spilling onto a
 nearly empty page, figures too small to read.
 
-Figures are embedded as base64 data URIs. This renders in browsers and in the PDF. It has **not**
-been verified for the Word export; if you export `.docx`, open it and confirm every picture is there.
+Figures are embedded as base64 data URIs. This renders in browsers and in the PDF. Both Word export paths
+on macOS (`scripts/export-docx.sh`) keep the pictures; on Windows open the `.docx` and confirm.
